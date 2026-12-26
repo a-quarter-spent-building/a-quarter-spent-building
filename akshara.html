@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf5">
+  <meta name="description" content="A small personal profile page for Akshara.">
+  <title>Akshara — About</title>
+  <style>
+    :root {
+      --paper: #fafaf5;
+      --ink: #303c34;
+      --muted: #68736a;
+      --green: #dceee2;
+      --green-deep: #557660;
+      --yellow: #f5e9ad;
+      --line: #e4e8df;
+      --white: #fffefa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(920px, calc(100% - 44px)); margin: 0 auto; }
+    header {
+      display: flex; justify-content: flex-end; align-items: center;
+      padding: 27px 0; border-bottom: 1px solid var(--line);
+    }
+    nav { display: flex; gap: 25px; font-size: .83rem; color: var(--muted); }
+    nav a:hover { color: var(--green-deep); }
+    .intro {
+      min-height: 365px; padding: 86px 0 78px;
+      display: grid; grid-template-columns: 1fr 230px; gap: 40px; align-items: end;
+    }
+    .eyebrow {
+      margin: 0 0 17px; color: var(--green-deep); font-size: .72rem;
+      letter-spacing: .15em; text-transform: uppercase; font-weight: 650;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+    h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.2rem); letter-spacing: -.055em; line-height: 1.06; }
+    .intro-copy { max-width: 570px; margin: 22px 0 0; color: var(--muted); font-size: 1.02rem; }
+    .intro-art { align-self: center; justify-self: end; width: 100%; max-width: 230px; height: auto; }
+    .section { padding: 48px 0 58px; border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px;
+    }
+    .number { color: var(--green-deep); font-size: .72rem; letter-spacing: .12em; }
+    h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.025em; }
+    .about-grid {
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 54px; align-items: center;
+    }
+    .about-copy { color: #59645c; font-size: .98rem; max-width: 490px; }
+    .about-copy p { margin: 0 0 15px; }
+    .photo-collage { position: relative; min-height: 310px; }
+    .photo {
+      display: block; object-fit: cover; border: 7px solid var(--white);
+      box-shadow: 0 9px 28px rgba(43, 59, 47, .09);
+    }
+    .photo-one {
+      position: absolute; width: 61%; height: 255px; left: 3%; top: 0;
+      transform: rotate(-3deg); border-radius: 2px;
+    }
+    .photo-two {
+      position: absolute; width: 57%; height: 220px; right: 1%; bottom: 0;
+      transform: rotate(3deg); border-radius: 2px;
+    }
+    .photo-caption {
+      position: absolute; left: 7%; bottom: 1px; color: var(--muted);
+      font: italic .82rem Georgia, serif;
+    }
+    .interests {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .interest {
+      min-height: 120px; padding: 19px; background: var(--white);
+      border: 1px solid var(--line); border-radius: 5px;
+    }
+    .interest:nth-child(2) { background: #f1f7f1; }
+    .interest:nth-child(3) { background: #fbf5d9; }
+    .interest h3 { margin: 0 0 6px; font-size: 1.2rem; }
+    .interest p { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.55; }
+    .contact { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .contact li { padding: 17px 19px; background: var(--white); border: 1px solid var(--line); border-radius: 5px; overflow-wrap: anywhere; }
+    .contact span { display: block; color: var(--muted); font-size: .8rem; }
+    .contact a { color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px; }
+    footer {
+      padding: 25px 0 35px; border-top: 1px solid var(--line);
+      color: #879087; font-size: .78rem; text-align: center;
+    }
+    @media (max-width: 650px) {
+      .page { width: min(100% - 34px, 520px); }
+      header { padding: 21px 0; }
+      nav { gap: 18px; }
+      .intro { min-height: auto; padding: 70px 0 58px; grid-template-columns: 1fr; gap: 25px; }
+      .intro-art { justify-self: center; max-width: 190px; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .photo-collage { min-height: 290px; max-width: 430px; width: 100%; margin: 0 auto; }
+      .interests, .contact { grid-template-columns: 1fr; gap: 10px; }
+      .interest { min-height: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="intro-title">
+        <div>
+          <p class="eyebrow">A little introduction</p>
+          <h1 id="intro-title">Hello, I'm<br>Akshara.</h1>
+          <p class="intro-copy">A second-year Computer Science Engineering student interested in technology, learning and exploring different things.</p>
+        </div>
+        <svg class="intro-art" viewBox="0 0 200 220" role="img" aria-label="Illustration of a tree with birds">
+          <ellipse cx="102" cy="203" rx="78" ry="9" fill="#dceee2"/>
+          <path d="M94 202C99 172 98 148 96 122h10c-1 28 0 52 8 80Z" fill="#8a7359"/>
+          <path d="M100 152 74 122M103 140l27-27" stroke="#8a7359" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <g fill="#a9c9a6"><circle cx="66" cy="102" r="36"/><circle cx="138" cy="98" r="38"/></g>
+          <g fill="#7fa481"><circle cx="100" cy="66" r="46"/><circle cx="96" cy="112" r="30"/></g>
+          <circle cx="127" cy="75" r="26" fill="#557660"/>
+          <g fill="#f5e9ad"><circle cx="78" cy="60" r="5"/><circle cx="55" cy="100" r="4"/><circle cx="113" cy="103" r="5"/><circle cx="150" cy="91" r="4"/><circle cx="108" cy="43" r="4"/></g>
+          <path d="M20 41q7-8 13 0q6-8 13 0M157 32q5-6 10 0q5-6 10 0" stroke="#557660" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M57 190q-13-3-14-15q13 1 14 15M59 195q10-4 16-13q-15 0-16 13" fill="#7fa481"/>
+        </svg>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <span class="number">01</span>
+          <h2 id="about-title">A little about me</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I'm Akshara, currently studying Computer Science Engineering,also pursuing BS in Data Science. I'm interested in how technology works and enjoy learning through small projects and experiments.</p>
+            <p>These days, I'm exploring programming, web development, artificial intelligence and data science. Each one gives me something different to build and learn from.</p>
+            <p>Outside academics, I enjoy reading books, discovering new hobbies, finding ways to stay productive and taking photographs. I like having different interests to explore, without needing to turn every one of them into a big project.</p>
+          </div>
+          <div class="photo-collage" aria-label="A small collection of photographs">
+            <img class="photo photo-one" src="1.webp" >
+            <img class="photo photo-two" src="2.webp" >
+            <span class="photo-caption">Two of my fav pics.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="interests" aria-labelledby="interests-title">
+        <div class="section-heading">
+          <span class="number">02</span>
+          <h2 id="interests-title">My Interests</h2>
+        </div>
+        <div class="interests">
+          <article class="interest">
+            <h3>Web development</h3>
+            <p>Building pages and making them look and work the way I visualize them.</p>
+          </article>
+          <article class="interest">
+            <h3>Data analytics</h3>
+            <p>Digging through data to find patterns and what they mean.</p>
+          </article>
+          <article class="interest">
+            <h3>App development</h3>
+            <p>Turning everyday ideas into something you can tap and use.</p>
+          </article>
+        </div>
+      </section>
+
+      
+      <section class="section" id="goals" aria-labelledby="goals-title">
+        <div class="section-heading">
+          <span class="number">03</span>
+          <h2 id="goals-title">My next 12 weeks</h2>
+        </div>
+        <div class="about-copy">
+          <p>I want to learn more about webpage design and make projects that people find useful.</p>
+          <p>The skill I want to practise is HTML and CSS, especially turning my design ideas into clean, responsive webpages.</p>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="section-heading">
+          <span class="number">04</span>
+          <h2 id="contact-title">Get in touch</h2>
+        </div>
+        <ul class="contact">
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/akshara-s-kumar-59754337b" target="_blank" rel="noopener">LinkedIn Profile</a></li>
+          <li><span>Email</span><a href="mailto:akshara200829@gmail.com">Connect with me through mail</a></li>
+        </ul>
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>
