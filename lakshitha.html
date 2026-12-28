@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lakshitha | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #080b1b;
+      --panel: rgba(19, 24, 49, .88);
+      --panel-border: #29345f;
+      --text: #f4f6ff;
+      --muted: #b8c2df;
+      --purple: #8b5cf6;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8, 11, 27, .92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--panel-border);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: 20px; }
+    .brand { font-size: 1.35rem; font-weight: 800; display: flex; gap: 12px; align-items: center; }
+    .brand-mark { color: var(--purple); font-size: 1.7rem; font-weight: 900; }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--muted); }
+    .nav-links a:hover { color: var(--blue); }
+    .github { border: 1px solid var(--purple); border-radius: 24px; padding: 8px 16px; }
+    .hero {
+      min-height: 510px; display: grid; grid-template-columns: 1.1fr .9fr;
+      align-items: center; gap: 30px; padding: 65px 0;
+      background: radial-gradient(ellipse at 75% 45%, #332064 0%, transparent 48%);
+    }
+    .eyebrow { color: #b18aff; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+    h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1.08; margin: 12px 0; }
+    .gradient { background: linear-gradient(90deg, var(--blue), #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .subtitle { font-size: 1.4rem; color: #d7ddf5; margin-bottom: 18px; }
+    .hero-copy { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .btn { display: inline-block; border-radius: 28px; padding: 12px 22px; font-weight: 700; transition: .2s; }
+    .btn-primary { background: linear-gradient(100deg, #7c3aed, #2563eb); }
+    .btn-outline { border: 1px solid var(--purple); }
+    .btn:hover { transform: translateY(-3px); filter: brightness(1.12); }
+    .hero-art {
+      min-height: 310px; display: grid; place-items: center; position: relative;
+      border: 1px solid #3a3471; border-radius: 28px;
+      background: linear-gradient(145deg, rgba(59, 38, 109, .45), rgba(15, 23, 50, .4));
+      overflow: hidden;
+    }
+    .hero-art::before, .hero-art::after {
+      content: ""; position: absolute; width: 250px; height: 250px; border-radius: 50%;
+      filter: blur(2px); opacity: .65;
+    }
+    .hero-art::before { background: #7c3aed; top: -90px; right: -50px; }
+    .hero-art::after { background: #0284c7; bottom: -120px; left: -60px; }
+    .code-window { position: relative; z-index: 1; width: 82%; padding: 24px; border-radius: 18px; background: #0b1026; border: 1px solid #454078; box-shadow: 0 20px 55px #0006; }
+    .dots { display: flex; gap: 7px; margin-bottom: 22px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; background: #f87171; }
+    .dots i:nth-child(2) { background: #fbbf24; } .dots i:nth-child(3) { background: #34d399; }
+    .code { color: #b8c7ff; font-family: Consolas, monospace; font-size: 1rem; }
+    .code .purple { color: #c084fc; } .code .blue { color: #7dd3fc; } .code .green { color: #86efac; }
+    section { padding: 38px 0; scroll-margin-top: 90px; }
+    .section-title { font-size: 2rem; margin-bottom: 22px; }
+    .section-title span { color: var(--blue); }
+    .grid { display: grid; gap: 20px; }
+    .two-col { grid-template-columns: 1fr 1fr; }
+    .card {
+      background: var(--panel); border: 1px solid var(--panel-border);
+      border-radius: 20px; padding: 28px;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+    .card p { color: var(--muted); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .skill-list span { background: #222b50; border: 1px solid #39466f; border-radius: 22px; padding: 7px 14px; color: #e1e8ff; }
+    .goal-list { list-style: none; display: grid; gap: 13px; }
+    .goal-list li { color: var(--muted); padding-left: 28px; position: relative; }
+    .goal-list li::before { content: "✦"; color: var(--purple); position: absolute; left: 0; }
+    .project-card { min-height: 170px; }
+    .project-label { display: inline-block; color: var(--blue); font-size: .85rem; margin-bottom: 10px; }
+    .contact-card { text-align: center; padding: 42px 25px; }
+    .contact-card p { max-width: 620px; margin: 0 auto 22px; }
+    footer { border-top: 1px solid var(--panel-border); margin-top: 35px; padding: 25px 0; text-align: center; color: #8792b5; }
+    .top { position: fixed; bottom: 20px; right: 20px; background: #29235a; border: 1px solid var(--purple); border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; }
+    @media (max-width: 800px) {
+      .nav-links { gap: 12px; font-size: .9rem; }
+      .github { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 50px 0; }
+      .hero-art { min-height: 260px; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      nav { flex-wrap: wrap; padding: 12px 0; }
+      .nav-links { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+      .nav-links a { font-size: .82rem; }
+      h1 { font-size: 3.2rem; }
+      .subtitle { font-size: 1.15rem; }
+      .card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home"><span class="brand-mark">&lt;/&gt;</span> Lakshitha</a>
+      <div class="nav-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a href="#goals">Goals</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+      <a class="github" href="https://github.com/Lakshitha2107" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" id="home">
+        <div>
+          <p class="eyebrow">Student · Developer · Learner</p>
+          <h1>Hi, I'm<br><span class="gradient">Lakshitha.</span></h1>
+          <p class="subtitle">Developer &nbsp;·&nbsp; Learner &nbsp;·&nbsp; Dreamer</p>
+          <p class="hero-copy">I'm a second-year Computer Engineering student at KJ Somaiya and an IIT Madras BS Data Science student. I love coding, building cool projects, and exploring new technologies.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">Explore My Work ↓</a>
+            <a class="btn btn-outline" href="#about">About Me</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Decorative code illustration">
+          <div class="code-window">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="code">
+              <div><span class="purple">class</span> <span class="blue">Developer</span>:</div>
+              <br>
+              <div>&nbsp;&nbsp;<span class="purple">def</span> <span class="blue">learn</span>(self):</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">"Build. Learn. Repeat."</span></div>
+              <br>
+              <div>&nbsp;&nbsp;skills = [<span class="green">"Python"</span>,</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">"Web"</span>]</div>
+              <br>
+              <div>&nbsp;&nbsp;<span class="purple">return</span> new_ideas</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="grid two-col">
+          <article class="card">
+            <h3>Who I Am</h3>
+            <p>I'm an eager learner who enjoys exploring new technologies, solving problems, and turning ideas into practical solutions. I have a strong interest in Web Development and AI/ML, and I'm passionate about continuously expanding my technical skills. Currently, I'm strengthening my Data Structures and Algorithms knowledge while exploring new ways to build creative and impactful applications. I enjoy challenges that push me to think differently, learn something new, and grow as a developer.</p>
+          </article>
+          <article class="card">
+            <h3>My Journey</h3>
+            <p>I'm pursuing Computer Engineering at KJ Somaiya alongside the IIT Madras BS in Data Science program. I enjoy learning by doing, exploring new tools, and improving my problem-solving skills one project at a time.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2 class="section-title">Skills & <span>Tools</span></h2>
+        <div class="card">
+          <p>Tools and technologies I'm learning and practicing:</p>
+          <div class="skill-list">
+            <span>Python</span><span>C++</span><span>Java</span><span>HTML</span>
+            <span>CSS</span><span>Flask</span><span>SQL</span><span>Git & GitHub</span>
+            <span>UI/UX Design</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="goals">
+        <h2 class="section-title">What I Want to <span>Build</span></h2>
+        <div class="grid two-col">
+          <article class="card">
+            <h3>My 12-Week Goals</h3>
+            <ul class="goal-list">
+              <li>Build useful and creative projects from scratch.</li>
+              <li>Strengthen my programming and problem-solving fundamentals.</li>
+              <li>Explore AI and machine learning through hands-on practice.</li>
+              <li>Learn to turn ideas into practical applications.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>What I'm Practicing</h3>
+            <p>My focus is Python, HTML/CSS, data structures, and GitHub. I want to improve my coding workflow, write cleaner code, and become more confident building and sharing projects.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+        <div class="grid two-col">
+          <article class="card project-card">
+            <span class="project-label">Python · Flask · SQLite</span>
+            <h3>Examination Management Portal</h3>
+            <p>A web application concept for managing courses, exam slots, student bookings, and evaluation results.</p>
+          </article>
+          <article class="card project-card">
+            <span class="project-label">HTML · CSS · UI Design</span>
+            <h3>Personal Portfolio</h3>
+            <p>A responsive portfolio website to share my profile, learning journey, skills, goals, and projects.</p>
+          </article>
+        </div>
+        <p style="color:var(--muted);margin-top:14px;font-size:.9rem;">Project descriptions can be updated as your work evolves.</p>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Connect <span>With Me</span></h2>
+        <div class="card contact-card">
+          <h3>Let's build something amazing together.</h3>
+          <p>I'm always interested in learning, collaborating, and exploring new ideas in technology.</p>
+          <a class="btn btn-primary" href="https://github.com/Lakshitha2107" target="_blank" rel="noopener">Find Me on GitHub ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Lakshitha · Learning, Building, Growing.</div>
+  </footer>
+  <a class="top" href="#home" aria-label="Back to top">↑</a>
+</body>
+</html>
